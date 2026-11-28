@@ -2,7 +2,7 @@
 
 This repository has the small projects and practice work I did while learning Spring Boot. It is not one big project. Each folder is a separate topic I practised, and I have marked clearly which ones are finished and which ones are only set up so far.
 
-My main projects are in their own repositories: DocMind (document chat using Spring AI and pgvector), QRDine (restaurant QR menu system) and my Library Management System.
+My main projects are in their own repositories: DocMind (document chat using Spring AI and pgvector) and QRDine (restaurant QR menu system).
 
 ## What is in each folder
 
