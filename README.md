@@ -1,45 +1,46 @@
-# Spring Boot Backend Practicals — Sandeep Kumar
+# Spring Boot Practicals
 
-Hands-on Spring Boot practical work, organised by topic. This is a **learning / practicals repository** — each folder is labelled honestly as Complete, Frontend complete, or Scaffold (project set up, dependencies configured, implementation in progress). My production-style projects are separate:
+This repository has the small projects and practice work I did while learning Spring Boot. It is not one big project. Each folder is a separate topic I practised, and I have marked clearly which ones are finished and which ones are only set up so far.
 
-- **QRDine** — full restaurant QR-menu platform (Spring Boot, JPA, JWT Security, MySQL) — separate repository, my college project
-- **Library Management System** — Spring Boot + Spring Security + JWT + MySQL — separate repository
+My main projects are in their own repositories: DocMind (document chat using Spring AI and pgvector), QRDine (restaurant QR menu system) and my Library Management System.
 
-## Skills map — where each skill is shown
+## What is in each folder
 
-| Skill | Folder | Status |
-|---|---|---|
-| Spring AI — OpenAI, Anthropic, Ollama (local DeepSeek) via ChatClient | `01-spring-ai-multi-model/` | ✅ Complete — 3 REST controllers + React comparison UI |
-| REST + React frontend (Axios, cart, checkout, CRUD screens) | `02-ecommerce/frontend-final/` | ✅ Frontend complete — talks to `localhost:8080/api` |
-| Spring Data JPA + H2 + Lombok (e-commerce backend) | `02-ecommerce/backend-scaffold/` | 🟡 Scaffold — pom + app class only |
-| React UI for a MongoDB-backed app (Create / Feed / Dashboard) | `03-react-mongodb-ui/` | ✅ Frontend complete — backend not in this set |
-| Microservices — Eureka Server, Eureka Client, OpenFeign, API Gateway | `04-quiz-microservices/` | 🟡 Scaffold — all 4 services set up (quiz, question, gateway, registry) |
-| Spring Security | `05-security/spring-security-ex/` | 🟡 Scaffold |
-| OAuth2 Client login | `05-security/spring-oauth2-demo/` | 🟡 Scaffold |
-| Spring JDBC + MySQL | `06-data/spring-jdbc-demo/` | 🟡 Scaffold |
-| Spring Kafka — producer | `07-kafka/kafka-producer/` | 🟡 Scaffold |
+**01-spring-ai-multi-model — finished**
+A small Spring Boot app that sends the same question to three different AI models: OpenAI, Anthropic Claude, and Ollama running locally (DeepSeek). It has three REST controllers, one for each model, and a React page where you can compare the answers side by side. This was my first hands-on work with Spring AI.
 
-> "Scaffold" means exactly that: the Spring Initializr project with the correct dependencies in `pom.xml` and the main application class. No controllers/services are claimed where there are none yet.
+**02-ecommerce — frontend finished, backend only set up**
+The frontend is a React app for a small shop: product list, add and update product, cart and a checkout popup. It is the final version of a frontend I built in five steps, so only the final one is kept here. The backend folder has the project set up with Spring Data JPA and H2, but the product APIs are not written yet. The frontend expects them at `localhost:8080/api`, and finishing this backend is next on my list.
 
-## Best pieces to look at first
+**03-react-mongodb-ui — frontend only**
+A React interface with create, feed and dashboard pages, made to go with a MongoDB backend. Only the frontend is in this set, so that is all that is here.
 
-1. **`01-spring-ai-multi-model`** — real working code. `OpenAIController`, `AnthropicController` and `OllamaController` each expose `GET /api/<provider>/{message}`, built on Spring AI's `ChatClient`. The React UI in `src/main/llm-comparison-ui/` compares the model answers side by side.
-2. **`02-ecommerce/frontend-final`** — the final version of a 5-step frontend build (earlier steps are not included — only the finished one). Product listing, add/update product, cart and checkout popup, React Context + Axios.
-3. **`04-quiz-microservices`** — the architecture is the point here: a quiz app split into `quiz-service` + `question-service` communicating over OpenFeign, registered with Eureka, routed through a Spring Cloud Gateway.
+**04-quiz-microservices — only set up**
+A quiz application split into services: a quiz service, a question service, a Eureka server for service discovery, and an API gateway. The four projects are created with the right dependencies (OpenFeign for calling between services, Eureka client, Spring Cloud Gateway), but the business code is not written yet. I kept it because the structure shows how I am learning microservices.
 
-## Tech
+**05-security — only set up**
+Two small projects: one for Spring Security basics and one for login with OAuth2. Both are at the setup stage.
 
-Java · Spring Boot · Spring AI · Spring Data JPA / JDBC · Spring Security / OAuth2 · Spring Cloud (Eureka, OpenFeign, Gateway) · Kafka · MySQL / PostgreSQL / H2 · React + Vite
+**06-data — only set up**
+A Spring JDBC project with MySQL, at the setup stage.
 
-## Run the Spring AI demo
+**07-kafka — only set up**
+A Kafka producer project using Spring Kafka, at the setup stage.
+
+## Why some folders say "only set up"
+
+When I start learning a topic, I first create the project and add the dependencies. Some topics I finished, some I am still on. I would rather mark that honestly here than leave it unclear.
+
+## Run the finished one
 
 ```bash
 cd 01-spring-ai-multi-model
-# set the provider keys you have in src/main/resources/application.properties
-# Ollama works locally with no key (model: deepseek-r1:14b)
+# add the API keys you have in src/main/resources/application.properties
+# Ollama needs no key, it runs locally (model: deepseek-r1:14b)
 ./mvnw spring-boot:run
 ```
 
-## Author
+## About me
 
-**Sandeep Kumar** — Final-year B.Tech CSE (2027), Java Backend Developer Intern seeker.
+Sandeep Kumar, final-year B.Tech CSE student (2027), learning Java backend development and looking for an internship.
+GitHub: [@SandeepChauhan00](https://github.com/SandeepChauhan00)
